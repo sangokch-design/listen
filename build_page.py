@@ -1,8 +1,8 @@
 # template.html + clips.json -> index.html
 import json, sys, os
 here = os.path.dirname(os.path.abspath(__file__))
-FILES = {"H":"1uwBRH6zwSRXs5ydQIdHqiyFLic0cAhz3","U1":"1RfwbafyCiPL6fuXpo6obUFAx5BAnJXkp",
-         "U2":"1HiY5jTK0KpFWxYjhgNJ_IrnZdeWIOSuG","U3":"1kqBiDV7FE7rXLMDMfZcAEYYwhvTZt6Fv","U4":"1WeSZkqI37HZahKu7Q03FXI89RnKJklZJ"}
+FILES = {"H":"1B64yG9FmK7YpJ1op0L4Tm_z4zon3cPV7","U1":"1VntZJd-ExRFVnjDY_RpSgItivChGy53O",
+         "U2":"1vi9lHRdFCuEBd3Sm6ynRp4hTwm9bIjWV","U3":"1ZTVy-WKyAS_edpFWqTycHnjTdSEzh5Iz","U4":"15KCpzY5JFl4_zxAtSGsVR0JB9kTByORi"}
 clips = json.load(open(os.path.join(here, "clips.json"), encoding="utf-8"))
 for k, v in clips.items():
     if v[3].isdigit(): v[3] = f"듣고 가리켜요 {v[3]}번"
