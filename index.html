@@ -71,7 +71,7 @@ button small{font-size:18px;font-weight:700}
 <audio id="au" preload="auto" playsinline></audio>
 <script>
 {
-/* 구글 드라이브 '교재 QR용' 폴더의 단원 전체 음성 */
+/* 원본: 구글 드라이브 "교재 QR용" 폴더의 단원 전체 음성 (파일 ID) */
 const FILES = {"H": "1uwBRH6zwSRXs5ydQIdHqiyFLic0cAhz3", "U1": "1RfwbafyCiPL6fuXpo6obUFAx5BAnJXkp", "U2": "1HiY5jTK0KpFWxYjhgNJ_IrnZdeWIOSuG", "U3": "1kqBiDV7FE7rXLMDMfZcAEYYwhvTZt6Fv", "U4": "1WeSZkqI37HZahKu7Q03FXI89RnKJklZJ"};
 const UNIT = {H:"한글 익히기",U1:"자료 1 · 약국",U2:"자료 2 · 창구",U3:"자료 3 · 버스와 택시",U4:"자료 4 · 시장"};
 /* 번호: [단원, 시작(초), 끝(초), 들을 말] — 00번은 단원 전체 */
@@ -224,7 +224,8 @@ for (const part of (whole ? "처음부터 끝까지 들어요" : text).split(" /
   const sp = document.createElement("span"); sp.className = "s"; sp.textContent = part; say.appendChild(sp);
 }
 document.title = (whole ? UNIT[u] : text) + " · 집에서 다시 들어요";
-au.src = "https://drive.usercontent.google.com/download?export=download&id=" + FILES[u];
+/* 구글 드라이브는 다른 사이트에서의 직접 재생을 막아서(403) 같은 사이트의 audio/ 사본을 씁니다. 원본은 드라이브(FILES). */
+au.src = "audio/" + u + ".m4a";
 
 const fmt = t => { t = Math.max(0, Math.round(t)); return Math.floor(t/60) + ":" + String(t%60).padStart(2,"0"); };
 let ready = false, ended = false;
